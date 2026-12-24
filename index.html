@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASCII by SNS 2.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="portrait" aria-label="Animated ASCII portrait"></canvas>
+
+  <!-- Style switcher and portrait actions -->
+  <div id="style-bar" hidden>
+    <div class="style-options" role="group" aria-label="Portrait styles">
+      <button class="style-btn active" data-style="classic" aria-pressed="true" title="Classic">◈ Classic</button>
+      <button class="style-btn" data-style="matrix" aria-pressed="false" title="Matrix">⬡ Matrix</button>
+      <button class="style-btn" data-style="neon" aria-pressed="false" title="Neon">✦ Neon</button>
+      <button class="style-btn" data-style="retro" aria-pressed="false" title="Retro">▣ Retro</button>
+      <button class="style-btn" data-style="glitch" aria-pressed="false" title="Glitch">⚡ Glitch</button>
+    </div>
+    <div class="toolbar-actions">
+      <button id="change-photo" class="icon-btn" type="button" title="Choose another photo" aria-label="Choose another photo">＋ Photo</button>
+      <button id="replay" class="icon-btn" type="button" title="Replay portrait reveal" aria-label="Replay portrait reveal">↻ Replay</button>
+    </div>
+  </div>
+
+  <!-- Message overlay (visible after photo loads) -->
+  <div id="msg-bar" role="group" aria-label="Animated message controls" hidden>
+    <label class="sr-only" for="msg-input">Message to animate</label>
+    <input id="msg-input" type="text" maxlength="80" placeholder="Write a message to animate…" autocomplete="off" spellcheck="false" />
+    <button id="msg-play" type="button">▶ Play</button>
+    <button id="msg-clear" type="button" title="Clear message" aria-label="Clear message">✕</button>
+  </div>
+
+  <!-- Welcome screen -->
+  <div id="welcome">
+    <div class="welcome-inner">
+      <div class="logo">
+        <span class="logo-ascii">@</span><span class="logo-ascii">8</span><span class="logo-ascii">0</span><span class="logo-ascii">%</span><span class="logo-ascii">!</span>
+      </div>
+      <h1>ASCII by SNS <span class="v2">2.0</span></h1>
+      <p>Turn any photo into a living, breathing portrait.<br/>Choose a style, add a message, and watch it come alive.</p>
+
+      <div class="style-grid" role="group" aria-label="Choose an ASCII style">
+        <button class="style-card active" type="button" data-style="classic" aria-pressed="true">
+          <span class="card-icon">◈</span>
+          <span class="card-name">Classic</span>
+          <span class="card-desc">Cinematic glow</span>
+        </button>
+        <button class="style-card" type="button" data-style="matrix" aria-pressed="false">
+          <span class="card-icon">⬡</span>
+          <span class="card-name">Matrix</span>
+          <span class="card-desc">Green rain</span>
+        </button>
+        <button class="style-card" type="button" data-style="neon" aria-pressed="false">
+          <span class="card-icon">✦</span>
+          <span class="card-name">Neon</span>
+          <span class="card-desc">Cyberpunk glow</span>
+        </button>
+        <button class="style-card" type="button" data-style="retro" aria-pressed="false">
+          <span class="card-icon">▣</span>
+          <span class="card-name">Retro</span>
+          <span class="card-desc">Amber terminal</span>
+        </button>
+        <button class="style-card" type="button" data-style="glitch" aria-pressed="false">
+          <span class="card-icon">⚡</span>
+          <span class="card-name">Glitch</span>
+          <span class="card-desc">Digital chaos</span>
+        </button>
+      </div>
+
+      <label class="button pick-btn">
+        <span>＋ Choose a photo</span>
+        <input id="picker" type="file" accept="image/*" hidden />
+      </label>
+      <p class="small">or drop a photo anywhere · nothing is uploaded</p>
+    </div>
+  </div>
+
+  <!-- Typewriter message canvas overlay -->
+  <canvas id="msg-canvas" hidden></canvas>
+  <div id="message-status" class="sr-only" aria-live="polite"></div>
+
+  <div id="toast" hidden></div>
+
+  <script src="portrait.js"></script>
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+</body>
+</html>
